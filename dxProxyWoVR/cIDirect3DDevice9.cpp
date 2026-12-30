@@ -1,4 +1,5 @@
 #include "cIDirect3DDevice9.h"
+#include "CoAVoiceProbe.h"
 #include "dx9Debug.h"
 #include <cstdio>
 extern int curEye;
@@ -119,6 +120,7 @@ HRESULT cIDirect3DDevice9::Reset(D3DPRESENT_PARAMETERS* pPresentationParameters)
 
 HRESULT cIDirect3DDevice9::Present(CONST RECT* pSourceRect, CONST RECT* pDestRect, HWND hDestWindowOverride, CONST RGNDATA* pDirtyRegion)
 {
+	CoAVoiceProbe::check();
 	return m_pIDirect3DDevice9->Present(pSourceRect, pDestRect, hDestWindowOverride, pDirtyRegion);
 }
 
@@ -840,6 +842,7 @@ HRESULT cIDirect3DDevice9Ex::Reset(D3DPRESENT_PARAMETERS* pPresentationParameter
 
 HRESULT cIDirect3DDevice9Ex::Present(CONST RECT* pSourceRect, CONST RECT* pDestRect, HWND hDestWindowOverride, CONST RGNDATA* pDirtyRegion)
 {
+	CoAVoiceProbe::check();
 	return m_pIDirect3DDevice9Ex->Present(pSourceRect, pDestRect, hDestWindowOverride, pDirtyRegion);
 }
 

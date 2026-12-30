@@ -1,10 +1,10 @@
-name: Build WoVR Controller Fix
+name: Build WoVR CoAVoice
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - coa-vr-controller-fix
+      - coa-voice-integration
 
 permissions:
   contents: read
@@ -67,6 +67,6 @@ jobs:
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
-          name: WoVR-controller-fix-x86
+          name: WoVR-CoAVoice-x86
           path: out/d3d9.dll
           if-no-files-found: error
